@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Кати — С Новым годом!</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, #38202d 0%, #17121c 55%, #080a10 100%);
+  color: #fff1dc;
+  font-family: Georgia, serif;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.flake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .7;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 45px 15px 35px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.subtitle {
+  color: #d7ae77;
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(29px, 8vw, 43px);
+  font-weight: normal;
+  line-height: 1.25;
+  color: #f5d6a0;
+  text-shadow: 0 0 20px #c17a3b;
+  margin: 0;
+}
+
+.line {
+  width: 100px;
+  height: 1px;
+  background: #d8ad70;
+  margin: 20px auto;
+}
+
+.bouquet {
+  position: relative;
+  width: min(100%, 360px);
+  height: 370px;
+  margin: 5px auto 10px;
+  perspective: 700px;
+}
+
+.wrapper {
+  position: absolute;
+  width: 230px;
+  height: 175px;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(130deg,#6e172b,#a52c43,#4b1024);
+  clip-path: polygon(0 0,100% 0,72% 100%,28% 100%);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 0 30px #b33a50;
+}
+
+.wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg,transparent 35%,#e6b2a0 50%,transparent 65%);
+  opacity: .3;
+}
+
+.bow {
+  position: absolute;
+  bottom: 105px;
+  left: 50%;
+  width: 100px;
+  height: 40px;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.bow::before,
+.bow::after {
+  content: "";
+  position: absolute;
+  width: 45px;
+  height: 30px;
+  border: 7px solid #e6a3a0;
+  border-radius: 50% 50% 10% 50%;
+}
+
+.bow::before {
+  left: -12px;
+  transform: rotate(25deg);
+}
+
+.bow::after {
+  right: -12px;
+  transform: rotate(65deg);
+}
+
+.stem {
+  position: absolute;
+  width: 5px;
+  height: 170px;
+  background: linear-gradient(90deg,#244c35,#6d9c59);
+  bottom: 100px;
+  left: 50%;
+  transform-origin: bottom;
+  border-radius: 5px;
+}
+
+.stem.one { transform: rotate(-24deg); }
+.stem.two { transform: rotate(0deg); }
+.stem.three { transform: rotate(24deg); }
+
+.leaf {
+  position: absolute;
+  width: 48px;
+  height: 22px;
+  background: linear-gradient(120deg,#477a48,#173b29);
+  border-radius: 100% 0 100% 0;
+  bottom: 175px;
+  left: 50%;
+  transform-origin: left center;
+  box-shadow: inset 0 0 5px #9abd73;
+}
+
+.leaf.a { transform: translateX(-25px) rotate(195deg); }
+.leaf.b { transform: translateX(5px) rotate(-30deg); }
+.leaf.c { transform: translateX(-25px) rotate(145deg); }
+.leaf.d { transform: translateX(5px) rotate(-60deg); }
+
+.flower {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  left: 50%;
+  bottom: 190px;
+  transform: translateX(-50%);
+  opacity: 0;
+  transform-origin: center bottom;
+  animation: appear 1.5s ease forwards;
+  filter: drop-shadow(0 5px 12px #0008);
+}
+
+.flower.left {
+  margin-left: -87px;
+  bottom: 174px;
+  transform: translateX(-50%) scale(.78);
+  animation-delay: .6s;
+}
+
+.flower.right {
+  margin-left: 87px;
+  bottom: 174px;
+  transform: translateX(-50%) scale(.78);
+  animation-delay: 1.1s;
+}
+
+.flower.center {
+  animation-delay: 1.6s;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 35px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.petal {
+  position: absolute;
+  width: 48px;
+  height: 62px;
+  left: 36px;
+  top: 28px;
+  border-radius: 55% 55% 45% 45%;
+  transform-origin: 50% 75%;
+  background: linear-gradient(145deg,#fff1d9,#d8b99a 75%);
+  border: 1px solid #ffffff44;
+  box-shadow: inset 3px 4px 9px #fff8;
+}
+
+.flower.center .petal {
+  background: linear-gradient(145deg,#ff647b,#690b25 80%);
+  box-shadow: inset 3px 4px 9px #ffb0b0aa;
+}
+
+.core {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  top: 49px;
+  left: 45px;
+  border-radius: 50%;
+  background: radial-gradient(circle,#f9c28b,#8a1b36);
+  z-index: 2;
+}
+
+.glow {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ffdc92;
+  border-radius: 50%;
+  box-shadow: 0 0 15px 5px #f4ad58;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  to { opacity: .25; transform: scale(.4); }
+}
+
+.message {
+  max-width: 430px;
+  margin: 10px auto;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #e8d4c0;
+}
+
+.message strong {
+  color: #f5c88c;
+  font-weight: normal;
+}
+
+button {
+  margin-top: 20px;
+  padding: 15px 30px;
+  color: #ffe1b4;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  border: 1px solid #d6a15f;
+  border-radius: 35px;
+  background: #6d1b32;
+  box-shadow: 0 0 20px #a84c4c66;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.signature {
+  color: #d6a15f;
+  margin-top: 25px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<main class="page">
+
+<div class="subtitle">✦ НОВОГОДНЕЕ ПОЗДРАВЛЕНИЕ ✦</div>
+
+<h1>Катя,<br>с наступающим<br>Новым годом!</h1>
+
+<div class="line"></div>
+
+<div class="bouquet">
+
+  <div class="stem one"></div>
+  <div class="stem two"></div>
+  <div class="stem three"></div>
+
+  <div class="leaf a"></div>
+  <div class="leaf b"></div>
+  <div class="leaf c"></div>
+  <div class="leaf d"></div>
+
+  <div class="flower left" id="flower1"></div>
+  <div class="flower right" id="flower2"></div>
+  <div class="flower center" id="flower3"></div>
+
+  <div class="wrapper"></div>
+  <div class="bow"></div>
+
+</div>
+
+<div class="message">
+  Пусть новый год принесёт тебе
+  <strong>много радости, искренних улыбок</strong>,
+  приятных неожиданностей и исполнения
+  самых заветных желаний!
+  <br><br>
+  Пусть рядом всегда будут хорошие люди,
+  а каждый день приносит что-нибудь прекрасное.
+  <br><br>
+  <strong>Счастья тебе, тепла и волшебства! ♡</strong>
+</div>
+
+<button onclick="celebrate()">
+  ✨ С Новым годом, Катя! ✨
+</button>
+
+<div class="signature">
+  С теплом и самыми добрыми пожеланиями ♡
+</div>
+
+</main>
+
+<script>
+function makeFlower(id) {
+  const flower = document.getElementById(id);
+
+  for (let i = 0; i < 10; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.style.transform =
+      `rotate(${i * 36}deg) translateY(-18px)`;
+    flower.appendChild(petal);
+  }
+
+  const core = document.createElement('div');
+  core.className = 'core';
+  flower.appendChild(core);
+}
+
+makeFlower('flower1');
+makeFlower('flower2');
+makeFlower('flower3');
+
+const snow = document.getElementById('snow');
+
+for (let i = 0; i < 45; i++) {
+  const flake = document.createElement('span');
+  flake.className = 'flake';
+  flake.textContent = Math.random() > .5 ? '❄' : '·';
+  flake.style.left = Math.random() * 100 + '%';
+  flake.style.animationDuration = (5 + Math.random() * 10) + 's';
+  flake.style.animationDelay = (-Math.random() * 12) + 's';
+  flake.style.fontSize = (8 + Math.random() * 13) + 'px';
+  snow.appendChild(flake);
+}
+
+function celebrate() {
+  for (let i = 0; i < 18; i++) {
+    const glow = document.createElement('div');
+    glow.className = 'glow';
+    glow.style.left = Math.random() * 100 + 'vw';
+    glow.style.top = Math.random() * 90 + 'vh';
+    document.body.appendChild(glow);
+
+    setTimeout(() => glow.remove(), 3500);
+  }
+}
+</script>
+
+</body>
+</html>
